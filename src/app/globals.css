@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #06241c;
+    color: #faf8f3;
+  }
+
+  ::selection {
+    background-color: #c69749;
+    color: #06241c;
+  }
+}
+
+.gold-hairline {
+  border-color: #264d41;
+}
