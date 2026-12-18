@@ -5,7 +5,6 @@ import { Send, MessageSquare, RotateCcw, CheckCircle2, Sparkles } from 'lucide-r
 import { useLanguage } from '@/lib/i18n';
 import { STUDIO_COPY } from '@/lib/translations';
 import { supabase } from '@/lib/supabase';
-import { SimulatorOutput } from './ArchitectureSimulator';
 
 export interface BriefPreset {
   track: string;
@@ -78,15 +77,15 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
     setSubmitting(false);
     setSubmitted(true);
   };
-                                       return (
-    <section id="brief" className="bg-[#06241C] py-16 sm:py-24">
+    return (
+    <section id="brief" className="bg-[#F3EFE6] py-16 sm:py-24 text-[#141A18]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C69749]">{t.eyebrow}</div>
-        <h2 className="mt-2 font-serif text-2xl font-bold text-[#FAF8F3] sm:text-4xl">{t.title}</h2>
-        <p className="mt-2 text-sm text-[#B9C8C0] sm:text-base">{t.subtitle}</p>
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0D4A3A]">{t.eyebrow}</div>
+        <h2 className="mt-2 font-serif text-3xl font-bold text-[#141A18] sm:text-4xl">{t.title}</h2>
+        <p className="mt-2 text-base leading-relaxed text-[#4A5550]">{t.subtitle}</p>
 
         {activePreset && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C69749] bg-[#0D4A3A] px-4 py-3">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0D4A3A] bg-[#0D4A3A] px-4 py-3 text-[#FAF8F3]">
             <div className="flex items-center gap-2 font-mono text-xs text-[#E2BA72]">
               <Sparkles className="h-4 w-4 text-[#C69749]" />
               <span>{t.autoFilledBadge}: {activePreset.sourceLabel}</span>
@@ -94,79 +93,46 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E5D4E] bg-[#06241C] px-3 py-1.5 font-mono text-[11px] text-[#FAF8F3] hover:border-[#C69749]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#072920] px-3 py-1.5 font-mono text-xs text-[#FAF8F3] hover:text-[#E2BA72]"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3.5 w-3.5" />
               <span>{t.clearBtn}</span>
             </button>
           </div>
         )}
 
         {submitted ? (
-          <div className="mt-8 rounded-2xl border border-[#C69749] bg-[#0D4A3A] p-8 text-center">
-            <CheckCircle2 className="mx-auto h-10 w-10 text-[#E2BA72]" />
-            <h3 className="mt-3 font-serif text-2xl font-bold text-[#FAF8F3]">{t.successTitle}</h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-[#C7D4CD]">{t.successDesc}</p>
+          <div className="mt-8 rounded-2xl border border-[#0D4A3A] bg-[#0D4A3A] p-8 text-center text-[#FAF8F3]">
+            <CheckCircle2 className="mx-auto h-11 w-11 text-[#E2BA72]" />
+            <h3 className="mt-3 font-serif text-2xl font-bold">{t.successTitle}</h3>
+            <p className="mx-auto mt-2 max-w-lg text-base text-[#D6DFDA]">{t.successDesc}</p>
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#C69749] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#06241C] hover:bg-[#E2BA72]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#C69749] px-6 py-3.5 text-sm font-bold text-[#06241C] hover:bg-[#E2BA72]"
             >
               <MessageSquare className="h-4 w-4" />
               <span>{t.whatsappBtn}</span>
             </a>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5 rounded-2xl border border-[#1E473B] bg-[#0B352A] p-6 sm:p-8">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-4 rounded-2xl border border-[#DDD6C2] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <input
-                type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)}
-                placeholder={t.name}
-                className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-              />
-              <input
-                type="text" value={company} onChange={(e) => setCompany(e.target.value)}
-                placeholder={t.company}
-                className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-              />
-              <input
-                type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.email}
-                className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-              />
-              <input
-                type="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)}
-                placeholder={t.whatsapp}
-                className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-              />
+              <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder={t.name} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base text-[#141A18] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
+              <input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder={t.company} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base text-[#141A18] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.email} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base text-[#141A18] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
+              <input type="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder={t.whatsapp} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base text-[#141A18] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
             </div>
-
-            <input
-              type="text" required value={track} onChange={(e) => setTrack(e.target.value)}
-              placeholder={t.track}
-              className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#E2BA72] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-            />
-
-            <textarea
-              rows={4} required value={details} onChange={(e) => setDetails(e.target.value)}
-              placeholder={t.details}
-              className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-sm text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none"
-            />
-
+            <input type="text" required value={track} onChange={(e) => setTrack(e.target.value)} placeholder={t.track} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base font-semibold text-[#0D4A3A] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
+            <textarea rows={4} required value={details} onChange={(e) => setDetails(e.target.value)} placeholder={t.details} className="w-full rounded-xl border border-[#CFC7B2] bg-[#FAF8F3] px-4 py-3.5 text-base text-[#141A18] placeholder-[#6B7872] focus:border-[#0D4A3A] focus:outline-none" />
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                type="submit" disabled={submitting}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#C69749] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#06241C] transition hover:bg-[#E2BA72] disabled:opacity-60"
-              >
-                <Send className="h-4 w-4" />
-                <span>{submitting ? 'Transmitting...' : t.submitBtn}</span>
+              <button type="submit" disabled={submitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0D4A3A] px-6 py-4 text-sm font-bold text-[#FAF8F3] transition hover:bg-[#135C48] disabled:opacity-60">
+                <Send className="h-4 w-4 text-[#E2BA72]" />
+                <span>{submitting ? 'Sending...' : t.submitBtn}</span>
               </button>
-              <a
-                href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2E5D4E] bg-[#06241C] px-6 py-3.5 text-xs font-semibold text-[#FAF8F3] transition hover:border-[#C69749]"
-              >
-                <MessageSquare className="h-4 w-4 text-[#C69749]" />
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C69749] px-6 py-4 text-sm font-bold text-[#06241C] transition hover:bg-[#E2BA72]">
+                <MessageSquare className="h-4 w-4" />
                 <span>{t.whatsappBtn}</span>
               </a>
             </div>
@@ -176,4 +142,3 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
     </section>
   );
       }
-              
