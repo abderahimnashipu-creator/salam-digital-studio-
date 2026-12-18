@@ -65,7 +65,8 @@ export function ArchitectureSimulator({ onApplyBrief }: { onApplyBrief: (data: S
   };
 
   return (
-    <section id="simulator" className="border-b border-[#1D4438] bg-[#06241C] py-16 sm:py-24">
+    <section id="simulator" className="border-b border-[#1D4438] salam-galaxy-bg py-16 sm:py-24">
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C69749]">{t.eyebrow}</div>
         <h2 className="mt-2 font-serif text-2xl font-bold text-[#FAF8F3] sm:text-4xl">{t.title}</h2>
