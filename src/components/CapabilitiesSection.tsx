@@ -47,23 +47,23 @@ export function CapabilitiesSection() {
     'Why Global Leaders & Agencies Choose Our Studio';
 
   return (
-    <section id="capabilities" className="border-b border-[#E5DEC9] bg-[#FAF8F3] py-16 sm:py-24 text-[#141A18]">
+    <section id="capabilities" className="border-b border-[#1D4438] bg-[#082B22] py-16 sm:py-24 text-[#FAF8F3]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0D4A3A]">
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C69749]">
           SALAM DIGITAL STUDIO • ADVANTAGE
         </div>
-        <h2 className="mt-2 font-serif text-3xl font-bold text-[#141A18] sm:text-4xl">{heading}</h2>
+        <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF8F3] sm:text-4xl">{heading}</h2>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="rounded-2xl border border-[#DDD6C2] bg-[#FFFFFF] p-6 shadow-sm transition hover:border-[#0D4A3A]">
-                <div className="inline-flex rounded-xl bg-[#0D4A3A] p-3 text-[#E2BA72]">
+              <div key={item.title} className="rounded-2xl border border-[#1E473B] bg-[#06241C] p-6 transition hover:border-[#C69749]">
+                <div className="inline-flex rounded-xl border border-[#2E5D4E] bg-[#0D4A3A] p-3 text-[#E2BA72]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 font-serif text-xl font-bold text-[#141A18]">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#4A5550]">{item.desc}</p>
+                <h3 className="mt-4 font-serif text-xl font-bold text-[#FAF8F3]">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#D6DFDA]">{item.desc}</p>
               </div>
             );
           })}
