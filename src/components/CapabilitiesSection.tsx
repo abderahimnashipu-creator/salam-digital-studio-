@@ -7,33 +7,33 @@ import { useLanguage } from '@/lib/i18n';
 const CAPABILITIES = [
   {
     icon: Globe2,
-    title: 'Native 4-Language & RTL Architecture',
-    desc: 'Seamless English, French, Spanish, and true right-to-left Arabic mirroring engineered from the layout root—not bolted on with broken plugins.',
+    title: '4 Languages & True Arabic RTL',
+    desc: 'Your website switches effortlessly between English, French, Spanish, and right-to-left Arabic—helping you win clients across Dubai, Europe, and Africa.',
   },
   {
     icon: ServerOff,
-    title: '$0/Month Cloud Infrastructure',
-    desc: 'Deployed on global edge networks with modern serverless databases—eliminating recurring monthly hosting rent and legacy maintenance bloat.',
+    title: '$0/Month Cloud Hosting',
+    desc: 'We build on modern global cloud infrastructure so you never pay expensive monthly server rent or slow website maintenance fees.',
   },
   {
     icon: Briefcase,
-    title: 'Confidential White-Label Execution',
-    desc: 'We partner behind the scenes with branding, UI/UX, and growth agencies in Dubai, London, and Paris to deliver production builds in 3–10 days.',
+    title: 'Trusted Agency Partner',
+    desc: 'We work quietly behind the scenes with branding and marketing agencies in Dubai, London, and Paris to deliver complete platforms in 3–10 days.',
   },
   {
     icon: SmartphoneNfc,
-    title: 'Mobile-First Executive CMS',
-    desc: 'Publish articles, update case studies, and manage client leads from any smartphone with built-in AI translation and image optimization.',
+    title: 'Manage Everything From Your Phone',
+    desc: 'Update case studies, publish articles, and reply to client inquiries directly from your smartphone with built-in automatic translation.',
   },
   {
     icon: Shield,
-    title: 'Row-Level Security & Custom Portals',
-    desc: 'Institutional data protection, public certificate verification registries, interactive calculators, and real-time multi-user dashboards.',
+    title: 'Bank-Grade Security & Custom Portals',
+    desc: 'Protected client databases, instant WhatsApp booking flows, certificate verification portals, and custom interactive calculators.',
   },
   {
     icon: Sparkles,
-    title: 'Sub-Second Edge Performance',
-    desc: 'Hand-crafted Next.js and React architecture achieving 99/100 Lighthouse performance for instant loading across GCC, European, and African networks.',
+    title: 'Instant Loading Worldwide',
+    desc: 'Engineered for 99/100 speed scores so your pages open in under a second on both mobile data and office Wi-Fi anywhere in the world.',
   },
 ];
 
@@ -41,29 +41,29 @@ export function CapabilitiesSection() {
   const { lang } = useLanguage();
 
   const heading =
-    lang === 'fr' ? 'Ingénierie & Partenariat Marque Blanche' :
-    lang === 'ar' ? 'الهندسة المؤسسية وشراكة الوكالة البيضاء' :
-    lang === 'es' ? 'Ingeniería Institucional y Marca Blanca' :
-    'Institutional Engineering & White-Label Execution';
+    lang === 'fr' ? 'Pourquoi les Leaders Choisissent Notre Studio' :
+    lang === 'ar' ? 'لماذا تختار المؤسسات العالمية استوديو سلام' :
+    lang === 'es' ? 'Por Qué Líderes Globales Eligen Nuestro Estudio' :
+    'Why Global Leaders & Agencies Choose Our Studio';
 
   return (
-    <section id="capabilities" className="border-b border-[#1D4438] bg-[#082B22] py-16 sm:py-24">
+    <section id="capabilities" className="border-b border-[#E5DEC9] bg-[#FAF8F3] py-16 sm:py-24 text-[#141A18]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C69749]">
-          SALAM DIGITAL STUDIO • CAPABILITIES
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0D4A3A]">
+          SALAM DIGITAL STUDIO • ADVANTAGE
         </div>
-        <h2 className="mt-2 font-serif text-2xl font-bold text-[#FAF8F3] sm:text-4xl">{heading}</h2>
+        <h2 className="mt-2 font-serif text-3xl font-bold text-[#141A18] sm:text-4xl">{heading}</h2>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="rounded-2xl border border-[#1E473B] bg-[#06241C] p-6 transition hover:border-[#C69749]">
-                <div className="inline-flex rounded-xl border border-[#2E5D4E] bg-[#0D4A3A] p-2.5 text-[#E2BA72]">
+              <div key={item.title} className="rounded-2xl border border-[#DDD6C2] bg-[#FFFFFF] p-6 shadow-sm transition hover:border-[#0D4A3A]">
+                <div className="inline-flex rounded-xl bg-[#0D4A3A] p-3 text-[#E2BA72]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-bold text-[#FAF8F3]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#B9C8C0]">{item.desc}</p>
+                <h3 className="mt-4 font-serif text-xl font-bold text-[#141A18]">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#4A5550]">{item.desc}</p>
               </div>
             );
           })}
@@ -72,4 +72,3 @@ export function CapabilitiesSection() {
     </section>
   );
 }
-  
