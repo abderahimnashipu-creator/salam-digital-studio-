@@ -4,18 +4,29 @@ import { useState } from 'react';
 import GalaxyBackground from '@/components/GalaxyBackground';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
-import { CaseStudyVault } from '@/components/CaseStudyVault';
+import { CaseStudyVault, CaseStudyPreset } from '@/components/CaseStudyVault';
 import ArchitectureSimulator from '@/components/ArchitectureSimulator';
 import CapabilitiesSection from '@/components/CapabilitiesSection';
-import { ExecutiveBriefForm } from '@/components/ExecutiveBriefForm';
+import { ExecutiveBriefForm, BriefPreset } from '@/components/ExecutiveBriefForm';
 import Footer from '@/components/Footer';
 
 export default function HomePage() {
-  const [preset, setPreset] = useState<any>(null);
+  const [preset, setPreset] = useState<BriefPreset | null>(null);
 
-  const handleSelectPreset = (selected: any) => {
-    setPreset(selected);
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  const applyAndScroll = (nextPreset: BriefPreset) => {
+    setPreset(nextPreset);
+    document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSelectCaseStudy = (cs: CaseStudyPreset) => {
+    applyAndScroll({
+      track: cs.track,
+      features: cs.stack,
+      languages: ['EN', 'FR', 'AR', 'ES'],
+      savings: cs.metrics,
+      sourceLabel: cs.name,
+      detailsText: `Similar build to ${cs.name} (${cs.region}): ${cs.summary}`,
+    });
   };
 
   return (
@@ -25,8 +36,8 @@ export default function HomePage() {
         <Navbar />
         <main>
           <HeroSection />
-          <CaseStudyVault onSelectPreset={handleSelectPreset} />
-          <ArchitectureSimulator />
+          <CaseStudyVault onSelectPreset={handleSelectCaseStudy} />
+          <ArchitectureSimulator onApplyPreset={applyAndScroll} />
           <CapabilitiesSection />
           <ExecutiveBriefForm preset={preset} />
         </main>
