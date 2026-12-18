@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #041611;
-  --surface-emerald: #082b22;
+  --bg-obsidian: #030c0a;
+  --surface-emerald: #07241c;
   --gold-accent: #c69749;
   --gold-light: #e2ba72;
   --ivory-text: #faf8f3;
@@ -13,20 +13,23 @@
 html, body {
   min-height: 100vh;
   scroll-behavior: smooth;
-  background-color: #041611;
+  background-color: #030c0a;
   color: #faf8f3;
 }
 
-main section,
-[class*="bg-[#06241C]"] {
+main > section,
+main > div > section,
+[class*="bg-[#06241C]"],
+[class*="bg-[#051C16]"] {
   background-color: transparent !important;
 }
 
 .salam-glass-card,
 [class*="bg-[#082B22]"],
 [class*="bg-[#0A362B]"],
-[class*="bg-[#0B352A]"] {
-  background-color: rgba(8, 43, 34, 0.44) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+[class*="bg-[#0B352A]"],
+[class*="bg-[#0D4A3A]"] {
+  background-color: rgba(7, 36, 28, 0.54) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
