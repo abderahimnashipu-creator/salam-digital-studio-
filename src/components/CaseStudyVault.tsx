@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Monitor, Smartphone, ExternalLink, Layers, CheckCircle2 } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage, Lang } from '@/lib/i18n';
 import { STUDIO_COPY } from '@/lib/translations';
+import { supabase } from '@/lib/supabase';
 
 export interface CaseStudyPreset {
   id: string;
@@ -16,7 +17,7 @@ export interface CaseStudyPreset {
   hostParts: string[];
 }
 
-export const CASE_STUDIES: CaseStudyPreset[] = [
+export const DEFAULT_CASE_STUDIES: CaseStudyPreset[] = [
   {
     id: 'qantara',
     name: 'Qantara Islamic Finance Consulting',
@@ -39,15 +40,38 @@ export const CASE_STUDIES: CaseStudyPreset[] = [
   },
 ];
 
+function pickLocale(row: Record<string, unknown>, field: string, lang: Lang): string {
+  if (lang !== 'en' && row[`${field}_${lang}`]) return String(row[`${field}_${lang}`]);
+  return String(row[field] || '');
+}
+
 export function CaseStudyVault({ onSelectPreset }: { onSelectPreset: (preset: CaseStudyPreset) => void }) {
   const { lang } = useLanguage();
   const t = STUDIO_COPY[lang].vault;
+  const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
 
-  const active = CASE_STUDIES[activeIdx];
+  useEffect(() => {
+    supabase.from('studio_case_studies').select('*').order('display_order', { ascending: true })
+      .then(({ data }) => { if (data) setRows(data); });
+  }, []);
+
+  const dynamicStudies: CaseStudyPreset[] = rows.map((row) => ({
+    id: String(row.id),
+    name: String(row.name),
+    region: pickLocale(row, 'region', lang),
+    track: pickLocale(row, 'track', lang),
+    stack: Array.isArray(row.stack) ? (row.stack as string[]) : [],
+    metrics: pickLocale(row, 'metrics', lang),
+    summary: pickLocale(row, 'summary', lang),
+    hostParts: String(row.host_url || '').split('.'),
+  }));
+
+  const studies = [...DEFAULT_CASE_STUDIES, ...dynamicStudies];
+  const active = studies[activeIdx] || studies[0];
   const liveUrl = ['https:', '', active.hostParts.join('.')].join('/');
-  return (
+    return (
     <section id="work" className="border-b border-[#1D4438] bg-[#082B22] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C69749]">{t.eyebrow}</div>
@@ -83,7 +107,7 @@ export function CaseStudyVault({ onSelectPreset }: { onSelectPreset: (preset: Ca
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-3 lg:col-span-5">
-            {CASE_STUDIES.map((cs, idx) => (
+            {studies.map((cs, idx) => (
               <button
                 key={cs.id}
                 type="button"
@@ -155,5 +179,5 @@ export function CaseStudyVault({ onSelectPreset }: { onSelectPreset: (preset: Ca
       </div>
     </section>
   );
-      }
-                  
+    }
+    
