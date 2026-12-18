@@ -1,7 +1,8 @@
 'use client';
 
 import { Mail, MessageCircle, Globe } from 'lucide-react';
-import SalamLogo from '@/components/SalamLogo';
+import { SalamLogo } from '@/components/SalamLogo';
+
 import { useLanguage } from '@/lib/i18n';
 
 const COPY = {
