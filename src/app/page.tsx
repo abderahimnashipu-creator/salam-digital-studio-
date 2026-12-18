@@ -1,9 +1,9 @@
-import Navbar from '@/components/Navbar';
-import HeroSection from '@/components/HeroSection';
-import CaseStudyVault from '@/components/CaseStudyVault';
+import { Navbar } from '@/components/Navbar';
+import { HeroSection } from '@/components/HeroSection';
+import { CaseStudyVault } from '@/components/CaseStudyVault';
 import ArchitectureSimulator from '@/components/ArchitectureSimulator';
 import CapabilitiesSection from '@/components/CapabilitiesSection';
-import ExecutiveBriefForm from '@/components/ExecutiveBriefForm';
+import { ExecutiveBriefForm } from '@/components/ExecutiveBriefForm';
 import Footer from '@/components/Footer';
 
 export default function HomePage() {
