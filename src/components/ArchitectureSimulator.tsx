@@ -76,7 +76,7 @@ const DATA = {
   },
 } as const;
 
-export default function ArchitectureSimulator() {
+export default function ArchitectureSimulator({ onApplyPreset }: { onApplyPreset?: (preset: any) => void }) {
   const { lang } = useLanguage();
   const c = DATA[lang] || DATA.en;
   const [typeIdx, setTypeIdx] = useState(0);
@@ -94,12 +94,19 @@ export default function ArchitectureSimulator() {
 
   const handleAutoFill = () => {
     const selectedType = c.types[typeIdx];
-    const selectedFeats = featIdxs.map((i) => c.features[i]).join(', ');
-    const selectedLangs = langIdxs.map((i) => c.langs[i]).join(', ');
-    const summary = `${c.briefPrefix} ${selectedType} | ${selectedFeats} | ${selectedLangs}`;
-    window.dispatchEvent(new CustomEvent('salam:prefill', { detail: { track: selectedType, summary } }));
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const selectedFeats = featIdxs.map((i) => c.features[i]);
+    const selectedLangs = langIdxs.map((i) => c.langs[i]);
+    onApplyPreset?.({
+      track: selectedType,
+      features: selectedFeats,
+      languages: selectedLangs,
+      savings: `$${saved}`,
+      sourceLabel: selectedType,
+      detailsText: `${c.briefPrefix} ${selectedType}\nFeatures: ${selectedFeats.join(', ')}\nLanguages: ${selectedLangs.join(', ')}`,
+    });
+    document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
   };
+
 
   return (
     <section id="builder" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
