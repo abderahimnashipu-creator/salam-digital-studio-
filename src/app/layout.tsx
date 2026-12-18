@@ -1,24 +1,26 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Playfair_Display, JetBrains_Mono } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
-const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans' });
-const serif = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
 
 export const metadata: Metadata = {
   title: 'Salam Digital Studio | Institutional Web Engineering & Global SaaS Systems',
-  description:
-    'Elite Next.js, Supabase & multilingual RTL digital engineering studio. Zero-monthly-hosting cloud architecture for ambitious global firms and agencies.',
+  description: 'High-trust multilingual websites, client portals, and custom web apps engineered on $0/month cloud hosting—delivered in 3 to 10 days.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body className="min-h-screen bg-[#06241C] font-sans text-[#FAF8F3] antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="bg-[#06241C] font-sans text-[#FAF8F3] antialiased">
+        <LanguageProvider>
+          {children}
+          <FloatingWhatsApp />
+        </LanguageProvider>
       </body>
     </html>
   );
-                                  }
+}
