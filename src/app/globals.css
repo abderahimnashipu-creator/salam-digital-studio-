@@ -2,34 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-obsidian: #030c0a;
-  --surface-emerald: #07241c;
-  --gold-accent: #c69749;
-  --gold-light: #e2ba72;
-  --ivory-text: #faf8f3;
-}
-
 html, body {
   min-height: 100vh;
   scroll-behavior: smooth;
-  background-color: #030c0a;
+  background-color: #020908 !important;
   color: #faf8f3;
 }
 
-main > section,
-main > div > section,
-[class*="bg-[#06241C]"],
-[class*="bg-[#051C16]"] {
+main, main > section, main > div > section,
+[class*="bg-[#06241C]"], [class*="bg-[#051C16]"] {
   background-color: transparent !important;
 }
 
 .salam-glass-card,
-[class*="bg-[#082B22]"],
-[class*="bg-[#0A362B]"],
-[class*="bg-[#0B352A]"],
-[class*="bg-[#0D4A3A]"] {
-  background-color: rgba(7, 36, 28, 0.54) !important;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+[class*="bg-[#082B22]"], [class*="bg-[#0A362B]"],
+[class*="bg-[#0B352A]"], [class*="bg-[#0D4A3A]"] {
+  background-color: rgba(6, 32, 25, 0.26) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
+
+@keyframes salamShoot {
+  0% { transform: translate3d(0, 0, 0) rotate(-32deg); opacity: 0; }
+  6% { opacity: 1; }
+  22% { transform: translate3d(-340px, 210px, 0) rotate(-32deg); opacity: 0; }
+  100% { transform: translate3d(-340px, 210px, 0) rotate(-32deg); opacity: 0; }
+}
+
+.salam-shooting-star {
+  position: absolute;
+  width: 95px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #faf8f3, #e2ba72 35%, transparent);
+  border-radius: 999px;
+  opacity: 0;
+  animation: salamShoot 9s ease-in-out infinite;
+}
+
+.salam-star-1 { top: 14%; right: 8%; animation-delay: 1.5s; }
+.salam-star-2 { top: 48%; right: 18%; animation-delay: 6s; }
