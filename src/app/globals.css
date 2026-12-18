@@ -3,45 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #06241c;
+  --bg-obsidian: #051c16;
   --surface-emerald: #082b22;
   --gold-accent: #c69749;
   --gold-light: #e2ba72;
   --ivory-text: #faf8f3;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #06241c;
-  color: #faf8f3;
-}
-
-body {
+html, body {
   min-height: 100vh;
-  background-color: #06241c;
+  scroll-behavior: smooth;
+  background-color: #051c16;
   color: #faf8f3;
 }
 
 .salam-galaxy-bg {
-  background-color: #06241c;
+  background-color: #051c16;
   background-image:
-    radial-gradient(1.5px 1.5px at 14% 18%, rgba(226, 186, 114, 0.9) 50%, transparent 100%),
-    radial-gradient(2px 2px at 78% 12%, rgba(250, 248, 243, 0.8) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 42% 34%, rgba(226, 186, 114, 0.75) 50%, transparent 100%),
-    radial-gradient(2px 2px at 88% 46%, rgba(226, 186, 114, 0.85) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 24% 68%, rgba(250, 248, 243, 0.75) 50%, transparent 100%),
-    radial-gradient(2px 2px at 66% 78%, rgba(226, 186, 114, 0.9) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 10% 88%, rgba(250, 248, 243, 0.7) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 52% 92%, rgba(226, 186, 114, 0.8) 50%, transparent 100%),
-    radial-gradient(circle at 20% 20%, rgba(198, 151, 73, 0.16), transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(13, 74, 58, 0.55), transparent 55%);
-  background-size: 320px 320px, 320px 320px, 320px 320px, 320px 320px, 320px 320px, 320px 320px, 320px 320px, 320px 320px, 100% 100%, 100% 100%;
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg stroke='%23E2BA72' stroke-opacity='0.22' stroke-width='0.8' fill='none'%3E%3Cpath d='M45 65 L118 42 L168 98 L135 162 L62 140 Z'/%3E%3Cpath d='M260 55 L335 88 L372 44 M335 88 L312 158 L385 190'/%3E%3Cpath d='M70 285 L145 255 L205 305 L165 365 M145 255 L125 205'/%3E%3Cpath d='M265 275 L330 245 L385 295 L345 368 L280 340 Z'/%3E%3C/g%3E%3Cg fill='%23FAF8F3'%3E%3Ccircle cx='45' cy='65' r='1.8'/%3E%3Ccircle cx='118' cy='42' r='2.2' fill='%23E2BA72'/%3E%3Ccircle cx='168' cy='98' r='1.5'/%3E%3Ccircle cx='135' cy='162' r='2' fill='%23E2BA72'/%3E%3Ccircle cx='62' cy='140' r='1.4'/%3E%3Ccircle cx='260' cy='55' r='1.6'/%3E%3Ccircle cx='335' cy='88' r='2.3' fill='%23E2BA72'/%3E%3Ccircle cx='372' cy='44' r='1.5'/%3E%3Ccircle cx='312' cy='158' r='1.8'/%3E%3Ccircle cx='385' cy='190' r='1.4'/%3E%3Ccircle cx='70' cy='285' r='1.7'/%3E%3Ccircle cx='145' cy='255' r='2.2' fill='%23E2BA72'/%3E%3Ccircle cx='205' cy='305' r='1.6'/%3E%3Ccircle cx='165' cy='365' r='1.8'/%3E%3Ccircle cx='265' cy='275' r='1.5'/%3E%3Ccircle cx='330' cy='245' r='2.1' fill='%23E2BA72'/%3E%3Ccircle cx='385' cy='295' r='1.6'/%3E%3Ccircle cx='345' cy='368' r='2'/%3E%3Ccircle cx='280' cy='340' r='1.4'/%3E%3Ccircle cx='210' cy='180' r='1.3'/%3E%3Ccircle cx='25' cy='220' r='1.2'/%3E%3Ccircle cx='230' cy='390' r='1.3'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 65% 45% at 18% 22%, rgba(22, 118, 92, 0.42), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 82% 35%, rgba(198, 151, 73, 0.20), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 25% 78%, rgba(18, 105, 82, 0.45), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 80% 82%, rgba(13, 74, 58, 0.50), transparent 65%);
+  background-size: 420px 420px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
 }
 
-.salam-glass-card {
-  background-color: rgba(8, 43, 34, 0.74);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(198, 151, 73, 0.35);
+.salam-glass-card,
+[class*="bg-[#082B22]"],
+[class*="bg-[#0A362B]"],
+[class*="bg-[#0B352A]"] {
+  background-color: rgba(8, 43, 34, 0.42) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
