@@ -26,12 +26,8 @@ export default function FloatingWhatsApp() {
       type="button"
       onClick={openWhatsApp}
       aria-label={copy.btn}
-      className="salam-glass-card fixed bottom-5 end-5 z-50 flex items-center gap-2.5 rounded-full border-[#E2BA72] px-4 py-3 text-sm font-semibold text-[#FAF8F3] shadow-2xl transition hover:scale-105 hover:bg-[#0D4A3A]"
+      className="salam-glass-card fixed bottom-5 end-5 z-50 flex items-center gap-2 rounded-full border border-[#E2BA72] px-4 py-3 text-sm font-semibold text-[#FAF8F3] shadow-2xl transition hover:scale-105"
     >
-      <span className="relative flex h-2.5 w-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#25D366]" />
-      </span>
       <MessageCircle className="h-4 w-4 text-[#E2BA72]" />
       <span>{copy.btn}</span>
     </button>
