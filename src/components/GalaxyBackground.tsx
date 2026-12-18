@@ -4,39 +4,46 @@ export default function GalaxyBackground() {
   const svgNs = ['http:', '', ['www', 'w3', 'org'].join('.'), '2000', 'svg'].join('/');
 
   return (
-    <div aria-hidden="true" className="salam-galaxy-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <svg xmlns={svgNs} className="h-full w-full opacity-90">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-20 overflow-hidden mix-blend-screen"
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse 80% 45% at 15% 15%, rgba(45, 195, 155, 0.24), transparent 65%), radial-gradient(ellipse 70% 50% at 85% 38%, rgba(226, 186, 114, 0.18), transparent 65%), radial-gradient(ellipse 85% 50% at 22% 78%, rgba(45, 195, 155, 0.26), transparent 65%)',
+      }}
+    >
+      <svg xmlns={svgNs} className="h-full w-full">
         <defs>
-          <pattern id="salam-constellations" width="380" height="380" patternUnits="userSpaceOnUse">
-            <g stroke="#E2BA72" strokeOpacity="0.28" strokeWidth="0.9" fill="none">
-              <path d="M40 58 L112 36 L158 90 L124 148 L56 126 Z" />
-              <path d="M235 48 L305 80 L342 38 M305 80 L282 145 L350 175" />
-              <path d="M62 258 L132 228 L188 274 L148 332 M132 228 L112 182" />
-              <path d="M238 248 L298 218 L348 265 L310 332 L250 308 Z" />
+          <pattern id="salam-constellations" width="360" height="360" patternUnits="userSpaceOnUse">
+            <g stroke="#E2BA72" strokeOpacity="0.45" strokeWidth="1" fill="none">
+              <path d="M36 52 L108 32 L152 84 L118 142 L52 118 Z" />
+              <path d="M225 44 L298 76 L336 34 M298 76 L274 142 L344 172" />
+              <path d="M58 248 L128 218 L184 264 L144 322 M128 218 L108 172" />
+              <path d="M230 238 L292 208 L342 255 L304 322 L242 298 Z" />
             </g>
             <g fill="#FAF8F3">
-              <circle cx="40" cy="58" r="1.8" />
-              <circle cx="112" cy="36" r="2.4" fill="#E2BA72" />
-              <circle cx="158" cy="90" r="1.5" />
-              <circle cx="124" cy="148" r="2.1" fill="#E2BA72" />
-              <circle cx="56" cy="126" r="1.4" />
-              <circle cx="235" cy="48" r="1.7" />
-              <circle cx="305" cy="80" r="2.5" fill="#E2BA72" />
-              <circle cx="342" cy="38" r="1.5" />
-              <circle cx="282" cy="145" r="1.9" />
-              <circle cx="350" cy="175" r="1.4" />
-              <circle cx="62" cy="258" r="1.8" />
-              <circle cx="132" cy="228" r="2.3" fill="#E2BA72" />
-              <circle cx="188" cy="274" r="1.6" />
-              <circle cx="148" cy="332" r="2" />
-              <circle cx="238" cy="248" r="1.6" />
-              <circle cx="298" cy="218" r="2.2" fill="#E2BA72" />
-              <circle cx="348" cy="265" r="1.6" />
-              <circle cx="310" cy="332" r="2" />
-              <circle cx="250" cy="308" r="1.4" />
-              <circle cx="190" cy="162" r="1.3" />
-              <circle cx="24" cy="198" r="1.3" />
-              <circle cx="205" cy="355" r="1.4" />
+              <circle cx="36" cy="52" r="2.2" />
+              <circle cx="108" cy="32" r="2.8" fill="#E2BA72" />
+              <circle cx="152" cy="84" r="1.8" />
+              <circle cx="118" cy="142" r="2.4" fill="#E2BA72" />
+              <circle cx="52" cy="118" r="1.6" />
+              <circle cx="225" cy="44" r="2" />
+              <circle cx="298" cy="76" r="2.9" fill="#E2BA72" />
+              <circle cx="336" cy="34" r="1.8" />
+              <circle cx="274" cy="142" r="2.2" />
+              <circle cx="344" cy="172" r="1.7" />
+              <circle cx="58" cy="248" r="2.1" />
+              <circle cx="128" cy="218" r="2.7" fill="#E2BA72" />
+              <circle cx="184" cy="264" r="1.9" />
+              <circle cx="144" cy="322" r="2.3" />
+              <circle cx="230" cy="238" r="1.9" />
+              <circle cx="292" cy="208" r="2.6" fill="#E2BA72" />
+              <circle cx="342" cy="255" r="1.9" />
+              <circle cx="304" cy="322" r="2.4" />
+              <circle cx="242" cy="298" r="1.6" />
+              <circle cx="185" cy="155" r="1.6" />
+              <circle cx="22" cy="192" r="1.5" />
+              <circle cx="198" cy="345" r="1.7" />
             </g>
           </pattern>
         </defs>
