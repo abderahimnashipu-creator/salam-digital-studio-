@@ -16,9 +16,9 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-[#1D4438] bg-[#06241C] py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-[#1D4438] salam-galaxy-bg py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#2E5D4E] bg-[#0D4A3A] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-[#E2BA72]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#2E5D4E] bg-[#0D4A3A] px-3.5 py-1.5 font-mono text-xs font-medium tracking-wider text-[#E2BA72]">
           <Sparkles className="h-3.5 w-3.5 text-[#C69749]" />
           <span>{t.badge}</span>
         </div>
@@ -27,7 +27,7 @@ export function HeroSection() {
           {t.title}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#C7D4CD] sm:text-lg">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D6DFDA] sm:text-lg">
           {t.subtitle}
         </p>
 
@@ -52,7 +52,7 @@ export function HeroSection() {
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-[#1E473B] bg-[#0B352A] p-5">
-              <div className="font-mono text-xs uppercase tracking-wider text-[#9FB3A8]">{s.label}</div>
+              <div className="font-mono text-xs uppercase tracking-wider text-[#B9C8C0]">{s.label}</div>
               <div className="mt-1.5 font-serif text-2xl font-bold text-[#E2BA72] sm:text-3xl">{s.value}</div>
             </div>
           ))}
