@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import GalaxyBackground from '@/components/GalaxyBackground';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { CaseStudyVault } from '@/components/CaseStudyVault';
@@ -18,16 +19,19 @@ export default function HomePage() {
   };
 
   return (
-    <div className="salam-galaxy-bg min-h-screen text-[#FAF8F3]">
-      <Navbar />
-      <main className="relative">
-        <HeroSection />
-        <CaseStudyVault onSelectPreset={handleSelectPreset} />
-        <ArchitectureSimulator />
-        <CapabilitiesSection />
-        <ExecutiveBriefForm preset={preset} />
-      </main>
-      <Footer />
+    <div className="relative min-h-screen text-[#FAF8F3]">
+      <GalaxyBackground />
+      <div className="relative z-10">
+        <Navbar />
+        <main>
+          <HeroSection />
+          <CaseStudyVault onSelectPreset={handleSelectPreset} />
+          <ArchitectureSimulator />
+          <CapabilitiesSection />
+          <ExecutiveBriefForm preset={preset} />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }
