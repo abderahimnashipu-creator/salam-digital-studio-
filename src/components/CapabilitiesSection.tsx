@@ -1,74 +1,80 @@
 'use client';
 
-import React from 'react';
-import { Globe2, Shield, SmartphoneNfc, Briefcase, ServerOff, Sparkles } from 'lucide-react';
+import { Globe, Server, Handshake, Smartphone, ShieldCheck, Zap } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
-const CAPABILITIES = [
-  {
-    icon: Globe2,
-    title: '4 Languages & True Arabic RTL',
-    desc: 'Your website switches effortlessly between English, French, Spanish, and right-to-left Arabic—helping you win clients across Dubai, Europe, and Africa.',
+const CONTENT = {
+  en: {
+    eyebrow: 'SALAM DIGITAL STUDIO • ADVANTAGE',
+    heading: 'Why Global Leaders & Agencies Choose Our Studio',
+    cards: [
+      { icon: Globe, title: '4 Languages & True Arabic RTL', desc: 'Your website switches effortlessly between English, French, Spanish, and right-to-left Arabic—helping you win clients across Dubai, Europe, and Africa.' },
+      { icon: Server, title: '$0/Month Cloud Hosting', desc: 'We build on modern global cloud infrastructure so you never pay expensive monthly server rent or slow website maintenance fees.' },
+      { icon: Handshake, title: 'Trusted Agency Partner', desc: 'We work quietly behind the scenes with branding and marketing agencies in Dubai, London, and Paris to deliver complete platforms in 3–10 days.' },
+      { icon: Smartphone, title: 'Manage Everything From Your Phone', desc: 'Update case studies, publish articles, and reply to client inquiries directly from your smartphone with built-in automatic translation.' },
+      { icon: ShieldCheck, title: 'Bank-Grade Security & Custom Portals', desc: 'Protected client databases, instant WhatsApp booking flows, certificate verification portals, and custom interactive calculators.' },
+      { icon: Zap, title: 'Instant Loading Worldwide', desc: 'Engineered for 99/100 speed scores so your pages open in under a second on both mobile data and office Wi-Fi anywhere in the world.' },
+    ],
   },
-  {
-    icon: ServerOff,
-    title: '$0/Month Cloud Hosting',
-    desc: 'We build on modern global cloud infrastructure so you never pay expensive monthly server rent or slow website maintenance fees.',
+  fr: {
+    eyebrow: 'SALAM DIGITAL STUDIO • AVANTAGES',
+    heading: 'Pourquoi les Leaders et Agences Choisissent Notre Studio',
+    cards: [
+      { icon: Globe, title: '4 Langues & Arabe RTL Authentique', desc: 'Votre site bascule instantanément entre anglais, français, espagnol et arabe de droite à gauche pour conquérir Dubaï, l’Europe et l’Afrique.' },
+      { icon: Server, title: 'Hébergement Cloud à 0 $/Mois', desc: 'Nous déployons sur une infrastructure cloud mondiale moderne : aucun loyer serveur mensuel ni frais de maintenance lents.' },
+      { icon: Handshake, title: 'Partenaire d’Agence de Confiance', desc: 'Nous collaborons en marque blanche avec des agences à Dubaï, Londres et Paris pour livrer des plateformes complètes en 3 à 10 jours.' },
+      { icon: Smartphone, title: 'Tout Gérer Depuis Votre Téléphone', desc: 'Publiez des études de cas, des articles et répondez aux demandes clients depuis votre smartphone avec traduction automatique intégrée.' },
+      { icon: ShieldCheck, title: 'Sécurité Bancaire & Portails Sur Mesure', desc: 'Bases de données protégées, réservations WhatsApp instantanées, registres de vérification de certificats et calculateurs interactifs.' },
+      { icon: Zap, title: 'Chargement Instantané Partout', desc: 'Conçu pour un score de vitesse de 99/100 afin que vos pages s’ouvrent en moins d’une seconde sur mobile comme au bureau.' },
+    ],
   },
-  {
-    icon: Briefcase,
-    title: 'Trusted Agency Partner',
-    desc: 'We work quietly behind the scenes with branding and marketing agencies in Dubai, London, and Paris to deliver complete platforms in 3–10 days.',
+    ar: {
+    eyebrow: 'استوديو سلام الرقمي • المزايا',
+    heading: 'لماذا تختار المؤسسات والوكالات العالمية استوديو سلام',
+    cards: [
+      { icon: Globe, title: '٤ لغات ودعم عربي كامل من اليمين لليسار', desc: 'يتنقل موقعك بسلاسة بين العربية والإنجليزية والفرنسية والإسبانية لجذب العملاء في دبي وأوروبا وأفريقيا.' },
+      { icon: Server, title: 'استضافة سحابية بتكلفة ٠ دولار شهرياً', desc: 'نبني منصتك على بنية سحابية عالمية حديثة حتى لا تدفع إيجارات خوادم شهرية باهظة أو رسوم صيانة بطيئة.' },
+      { icon: Handshake, title: 'شريك تقني موثوق للوكالات', desc: 'نعمل خلف الكواليس مع وكالات التسويق والعلامات التجارية في دبي ولندن وباريس لتسليم منصات متكاملة خلال ٣ إلى ١٠ أيام.' },
+      { icon: Smartphone, title: 'إدارة كاملة من هاتفك الذكي', desc: 'حدّث أعمالك، وانشر المقالات، وردّ على استفسارات العملاء مباشرة من هاتفك مع ترجمة فورية مدمجة.' },
+      { icon: ShieldCheck, title: 'أمان عالي المستوى وبوابات مخصصة', desc: 'قواعد بيانات محمية، وحجز فوري عبر واتساب، وبوابات التحقق من الشهادات، وحاسبات تفاعلية مخصصة.' },
+      { icon: Zap, title: 'سرعة تحميل فورية حول العالم', desc: 'مصمم لتحقيق سرعة ٩٩/١٠٠ لتفتح صفحاتك في أقل من ثانية عبر بيانات الهاتف أو الواي فاي في أي مكان.' },
+    ],
   },
-  {
-    icon: SmartphoneNfc,
-    title: 'Manage Everything From Your Phone',
-    desc: 'Update case studies, publish articles, and reply to client inquiries directly from your smartphone with built-in automatic translation.',
+  es: {
+    eyebrow: 'SALAM DIGITAL STUDIO • VENTAJAS',
+    heading: 'Por Qué Líderes y Agencias Globales Eligen Nuestro Estudio',
+    cards: [
+      { icon: Globe, title: '4 Idiomas y Árabe RTL Real', desc: 'Tu web cambia al instante entre inglés, francés, español y árabe de derecha a izquierda para ganar clientes en Dubái, Europa y África.' },
+      { icon: Server, title: 'Alojamiento Cloud a $0/Mes', desc: 'Construimos sobre infraestructura cloud global moderna para que nunca pagues alquileres mensuales de servidores ni mantenimiento lento.' },
+      { icon: Handshake, title: 'Socio Confiable para Agencias', desc: 'Trabajamos en marca blanca con agencias en Dubái, Londres y París para entregar plataformas completas en 3 a 10 días.' },
+      { icon: Smartphone, title: 'Gestiona Todo Desde Tu Móvil', desc: 'Actualiza casos de éxito, publica artículos y responde consultas directamente desde tu teléfono con traducción automática.' },
+      { icon: ShieldCheck, title: 'Seguridad Bancaria y Portales a Medida', desc: 'Bases de datos protegidas, flujos de reserva por WhatsApp, portales de verificación de certificados y calculadoras interactivas.' },
+      { icon: Zap, title: 'Carga Instantánea en Todo el Mundo', desc: 'Optimizado para velocidad 99/100 para que tus páginas abran en menos de un segundo en datos móviles o Wi-Fi.' },
+    ],
   },
-  {
-    icon: Shield,
-    title: 'Bank-Grade Security & Custom Portals',
-    desc: 'Protected client databases, instant WhatsApp booking flows, certificate verification portals, and custom interactive calculators.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Instant Loading Worldwide',
-    desc: 'Engineered for 99/100 speed scores so your pages open in under a second on both mobile data and office Wi-Fi anywhere in the world.',
-  },
-];
+} as const;
 
-export function CapabilitiesSection() {
+export default function CapabilitiesSection() {
   const { lang } = useLanguage();
-
-  const heading =
-    lang === 'fr' ? 'Pourquoi les Leaders Choisissent Notre Studio' :
-    lang === 'ar' ? 'لماذا تختار المؤسسات العالمية استوديو سلام' :
-    lang === 'es' ? 'Por Qué Líderes Globales Eligen Nuestro Estudio' :
-    'Why Global Leaders & Agencies Choose Our Studio';
+  const copy = CONTENT[lang] || CONTENT.en;
 
   return (
-    <section id="capabilities" className="border-b border-[#1D4438] bg-[#082B22] py-16 sm:py-24 text-[#FAF8F3]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C69749]">
-          SALAM DIGITAL STUDIO • ADVANTAGE
-        </div>
-        <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF8F3] sm:text-4xl">{heading}</h2>
-
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="rounded-2xl border border-[#1E473B] bg-[#06241C] p-6 transition hover:border-[#C69749]">
-                <div className="inline-flex rounded-xl border border-[#2E5D4E] bg-[#0D4A3A] p-3 text-[#E2BA72]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 font-serif text-xl font-bold text-[#FAF8F3]">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#D6DFDA]">{item.desc}</p>
-              </div>
-            );
-          })}
-        </div>
+    <section id="why-us" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mb-10 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2BA72]">{copy.eyebrow}</p>
+        <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF8F3] sm:text-4xl">{copy.heading}</h2>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {copy.cards.map(({ icon: Icon, title, desc }) => (
+          <div key={title} className="salam-glass-card rounded-2xl p-6 shadow-xl transition hover:border-[#E2BA72]">
+            <div className="mb-4 inline-flex rounded-xl border border-[#C69749]/40 bg-[#0D4A3A]/70 p-3 text-[#E2BA72]">
+              <Icon className="h-6 w-6" />
+            </div>
+            <h3 className="font-serif text-xl font-bold text-[#FAF8F3]">{title}</h3>
+            <p className="mt-2.5 text-base leading-relaxed text-[#FAF8F3]/85">{desc}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
-}
+        }
