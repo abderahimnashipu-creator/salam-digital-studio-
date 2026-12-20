@@ -7,11 +7,15 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase Health Endpoint
+      - name: Ping Supabase
         env:
           SB_URL: ${{ secrets.SUPABASE_URL }}
           SB_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          CLEAN_URL=$(echo "$SB_URL" | sed 's:/*$::')
-          ENDPOINT="$CLEAN_URL""/auth/v1/health"
-          curl -s -f "$ENDPOINT" -H "apikey: $SB_KEY"
+          CLEAN_URL=$(printf "%s" "$SB_URL" | tr -d '[:space:]' | sed 's:/*$::')
+          ENDPOINT="$CLEAN_URL""/rest/v1/"
+          CODE=$(curl -s -o response.txt -w "%{http_code}" "$ENDPOINT" -H "apikey: $SB_KEY")
+          echo "HTTP Status: $CODE"
+          cat response.txt
+          if [ "$CODE" != "200" ]; then exit 1; fi
+          
