@@ -7,8 +7,11 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase REST API
+      - name: Ping Supabase Health Endpoint
+        env:
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          curl -s -f "${{ secrets.SUPABASE_URL }}/rest/v1/" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
-
+          CLEAN_URL=$(echo "$SB_URL" | sed 's:/*$::')
+          ENDPOINT="$CLEAN_URL""/auth/v1/health"
+          curl -s -f "$ENDPOINT" -H "apikey: $SB_KEY"
