@@ -1,7 +1,7 @@
 name: Supabase Keep-Alive
 on:
   schedule:
-    - cron: '0 9 * * 1,4'
+    - cron: '17 9 * * 1,4'
   workflow_dispatch:
 jobs:
   ping:
@@ -9,7 +9,6 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
-          curl -s -f "${{ secrets.SUPABASE_URL }}/rest/v1/projects?select=id&limit=1" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
-          
+          curl -s -f "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
+
