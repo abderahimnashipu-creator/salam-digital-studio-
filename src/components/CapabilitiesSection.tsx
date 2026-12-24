@@ -28,7 +28,7 @@ const CONTENT = {
       { icon: Zap, title: 'Chargement Instantané Partout', desc: 'Conçu pour un score de vitesse de 99/100 afin que vos pages s’ouvrent en moins d’une seconde sur mobile comme au bureau.' },
     ],
   },
-    ar: {
+  ar: {
     eyebrow: 'استوديو سلام الرقمي • المزايا',
     heading: 'لماذا تختار المؤسسات والوكالات العالمية استوديو سلام',
     cards: [
@@ -59,7 +59,7 @@ export default function CapabilitiesSection() {
   const copy = CONTENT[lang] || CONTENT.en;
 
   return (
-    <section id="why-us" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section id="capabilities" className="scroll-mt-28 mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-10 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2BA72]">{copy.eyebrow}</p>
         <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF8F3] sm:text-4xl">{copy.heading}</h2>
@@ -77,4 +77,4 @@ export default function CapabilitiesSection() {
       </div>
     </section>
   );
-        }
+}
