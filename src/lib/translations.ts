@@ -56,11 +56,11 @@ export const STUDIO_COPY: Record<Lang, {
     hero: {
       badge: 'MODERN CLOUD WEB SYSTEMS • 4 LANGUAGES & ARABIC RTL',
       title: 'High-Trust Websites & Digital Platforms Built to Win Global Clients.',
-      subtitle: 'We build ultra-fast websites, client portals, and custom web apps that run on $0/month cloud hosting—delivered in 3 to 10 days.',
+      subtitle: 'We build ultra-fast websites, client portals, and custom web apps on $0/month studio hosting fees (1st year managed included)—delivered in 3 to 10 days.',
       primaryBtn: 'Build Your Custom Scope',
       secondaryBtn: 'See Live Client Sites',
       stat1Label: 'Performance Score', stat1Val: '99 / 100',
-      stat2Label: 'Monthly Hosting Cost', stat2Val: '$0 / mo',
+      stat2Label: 'Studio Hosting Fee', stat2Val: '$0 / mo',
       stat3Label: 'Delivery Time', stat3Val: '3–10 Days',
     },
     vault: {
@@ -95,16 +95,16 @@ export const STUDIO_COPY: Record<Lang, {
       successDesc: 'Thank you! Your details are saved with our studio team. We will send your custom proposal within 24 hours.',
     },
   },
-    fr: {
+  fr: {
     nav: { work: 'Nos Sites', simulator: 'Configurateur', capabilities: 'Avantages', cta: 'Démarrer' },
     hero: {
       badge: 'SITES WEB MODERNES • 4 LANGUES & ARABE RTL',
       title: 'Des Sites Web & Plateformes d’Exception pour Convaincre Vos Clients Internationaux.',
-      subtitle: 'Nous créons des sites ultra-rapides, portails clients et applications sur mesure avec 0 $/mois de frais d’hébergement — livrés en 3 à 10 jours.',
+      subtitle: 'Nous créons des sites ultra-rapides, portails clients et applications sur mesure avec 0 $/mois de frais d’hébergement studio (1re année gérée incluse) — livrés en 3 à 10 jours.',
       primaryBtn: 'Configurer Mon Projet',
       secondaryBtn: 'Voir les Sites en Direct',
       stat1Label: 'Score de Rapidité', stat1Val: '99 / 100',
-      stat2Label: 'Hébergement Mensuel', stat2Val: '0 $ / mois',
+      stat2Label: 'Frais Hébergement Studio', stat2Val: '0 $ / mois',
       stat3Label: 'Délai de Livraison', stat3Val: '3–10 Jours',
     },
     vault: {
@@ -144,11 +144,11 @@ export const STUDIO_COPY: Record<Lang, {
     hero: {
       badge: 'أنظمة ويب سحابية حديثة • ٤ لغات ودعم كامل للعربية',
       title: 'مواقع إلكترونية ومنصات رقمية رفيعة المستوى لجذب كبار العملاء.',
-      subtitle: 'نبني مواقع فائقة السرعة وبوابات عملاء وتطبيقات مخصصة بتكلفة استضافة 0 دولار شهرياً — وتُسلم خلال ٣ إلى ١٠ أيام.',
+      subtitle: 'نبني مواقع فائقة السرعة وبوابات عملاء وتطبيقات مخصصة برسوم استضافة 0 دولار شهرياً من الاستوديو (مع إشراف سنة أولى مجاناً) — وتُسلم خلال ٣ إلى ١٠ أيام.',
       primaryBtn: 'حدد مواصفات موقعك',
       secondaryBtn: 'شاهد المواقع الحية',
       stat1Label: 'سرعة الأداء', stat1Val: '99 / 100',
-      stat2Label: 'تكلفة الاستضافة شهرياً', stat2Val: '$0 / شهر',
+      stat2Label: 'رسوم استضافة الاستوديو', stat2Val: '$0 / شهر',
       stat3Label: 'مدة التسليم', stat3Val: '3–10 أيام',
     },
     vault: {
@@ -188,11 +188,11 @@ export const STUDIO_COPY: Record<Lang, {
     hero: {
       badge: 'SITIOS WEB MODERNOS • 4 IDIOMAS Y ÁRABE RTL',
       title: 'Sitios Web y Plataformas de Alto Nivel para Ganar Clientes Globales.',
-      subtitle: 'Creamos sitios web ultrarrápidos, portales de clientes y apps a medida con $0/mes en costos de alojamiento — entregados en 3 a 10 días.',
+      subtitle: 'Creamos sitios web ultrarrápidos, portales de clientes y apps a medida con $0/mes en cuotas de alojamiento del estudio (1er año gestionado incluido) — entregados en 3 a 10 días.',
       primaryBtn: 'Configurar Mi Proyecto',
       secondaryBtn: 'Ver Sitios en Vivo',
       stat1Label: 'Puntuación de Velocidad', stat1Val: '99 / 100',
-      stat2Label: 'Alojamiento Mensual', stat2Val: '$0 / mes',
+      stat2Label: 'Cuota Alojamiento Estudio', stat2Val: '$0 / mes',
       stat3Label: 'Tiempo de Entrega', stat3Val: '3–10 Días',
     },
     vault: {
@@ -228,4 +228,3 @@ export const STUDIO_COPY: Record<Lang, {
     },
   },
 };
-      
