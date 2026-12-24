@@ -56,8 +56,7 @@ const DATA = {
     cta: 'تعبئة طلبي تلقائياً في الأسفل ↓',
     briefPrefix: 'المواصفات المختارة:',
   },
-
-    es: {
+  es: {
     eyebrow: 'CONFIGURADOR INTERACTIVO DE PROYECTO',
     heading: 'Personaliza Tu Web y Rellena Tu Solicitud',
     sub: 'Elige tu industria, funciones e idiomas para ver tu ahorro en alojamiento cloud y preparar tu propuesta automáticamente.',
@@ -107,9 +106,8 @@ export default function ArchitectureSimulator({ onApplyPreset }: { onApplyPreset
     document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-
   return (
-    <section id="builder" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section id="simulator" className="scroll-mt-28 mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2BA72]">{c.eyebrow}</p>
         <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF8F3] sm:text-4xl">{c.heading}</h2>
@@ -159,5 +157,4 @@ export default function ArchitectureSimulator({ onApplyPreset }: { onApplyPreset
       </div>
     </section>
   );
-    }
-                 
+}
