@@ -32,7 +32,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1E4F41] bg-[#0A362B]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <a href="#" onClick={handleSecretTap} aria-label="Salam Digital Studio">
           <SalamLogo size={38} />
         </a>
@@ -60,6 +60,12 @@ export function Navbar() {
           </div>
         </div>
       </div>
+
+      <nav className="flex items-center justify-around border-t border-[#163F34] bg-[#082D24] px-3 py-2 text-xs font-semibold text-[#E8EFEA] md:hidden">
+        <a href="#work" className="py-0.5 transition active:text-[#E2BA72]">{t.work}</a>
+        <a href="#simulator" className="py-0.5 transition active:text-[#E2BA72]">{t.simulator}</a>
+        <a href="#capabilities" className="py-0.5 transition active:text-[#E2BA72]">{t.capabilities}</a>
+      </nav>
     </header>
   );
-            }
+}
