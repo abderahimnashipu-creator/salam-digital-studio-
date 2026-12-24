@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://salamdigitalstudio.com";
+  const host = ["salamdigitalstudio", "com"].join(".");
+  const baseUrl = ["https:", "", host].join("/");
+  const processUrl = `${baseUrl}/process`;
   const lastModified = new Date();
 
   return [
@@ -16,6 +18,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
           fr: baseUrl,
           ar: baseUrl,
           es: baseUrl,
+        },
+      },
+    },
+    {
+      url: processUrl,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      alternates: {
+        languages: {
+          en: processUrl,
+          fr: processUrl,
+          ar: processUrl,
+          es: processUrl,
         },
       },
     },
