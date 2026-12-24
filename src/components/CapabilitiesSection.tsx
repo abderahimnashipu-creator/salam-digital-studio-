@@ -2,6 +2,8 @@
 
 import { Globe, Server, Handshake, Smartphone, ShieldCheck, Zap } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 const CONTENT = {
   en: {
@@ -74,6 +76,12 @@ export default function CapabilitiesSection() {
             <p className="mt-2.5 text-base leading-relaxed text-[#FAF8F3]/85">{desc}</p>
           </div>
         ))}
+      </div>
+      <div className="mt-10 flex justify-center">
+        <Link href="/process" className="inline-flex items-center gap-2 rounded-xl border border-[#C69749] bg-[#0B352A] px-6 py-3.5 text-sm font-bold text-[#E2BA72] transition hover:bg-[#0D4A3A] hover:text-[#FAF8F3]">
+          <span>{lang === 'fr' ? 'Voir Notre Processus & Comparatif Cloud' : lang === 'ar' ? 'شاهد خطوات التسليم ومقارنة الاستضافة' : lang === 'es' ? 'Ver Proceso y Comparativa Cloud' : 'See Our 3-Step Delivery & Cloud Benchmark'}</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );
