@@ -32,11 +32,10 @@ export function HeroSection() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <a
-            href="#builder"
+          <a
+            href="#simulator"
             className="inline-flex items-center gap-2 rounded-xl bg-[#C69749] px-6 py-3.5 text-sm font-bold text-[#06241C] transition hover:bg-[#E2BA72]"
           >
-
             <span>{t.primaryBtn}</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
