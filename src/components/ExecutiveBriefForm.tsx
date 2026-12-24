@@ -28,6 +28,7 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
   const [activePreset, setActivePreset] = useState<BriefPreset | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (preset) {
@@ -35,6 +36,7 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
       setDetails(preset.detailsText);
       setActivePreset(preset);
       setSubmitted(false);
+      setErrorMsg('');
     }
   }, [preset]);
 
@@ -42,6 +44,7 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
     setActivePreset(null);
     setTrack('');
     setDetails('');
+    setErrorMsg('');
   };
 
   const buildWhatsAppUrl = () => {
@@ -62,7 +65,9 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    await supabase.from('studio_inquiries').insert({
+    setErrorMsg('');
+
+    const { error } = await supabase.from('studio_inquiries').insert({
       full_name: fullName,
       company,
       email,
@@ -74,10 +79,18 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
       brief_details: details,
       source_preset: activePreset?.sourceLabel || 'Manual Entry',
     });
+
     setSubmitting(false);
+
+    if (error) {
+      setErrorMsg(`Could not save request: ${error.message}`);
+      return;
+    }
+
     setSubmitted(true);
   };
-    return (
+
+  return (
     <section id="brief" className="salam-galaxy-bg py-16 sm:py-24 text-[#FAF8F3]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C69749]">{t.eyebrow}</div>
@@ -126,6 +139,11 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
             </div>
             <input type="text" required value={track} onChange={(e) => setTrack(e.target.value)} placeholder={t.track} className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3.5 text-base font-semibold text-[#E2BA72] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none" />
             <textarea rows={4} required value={details} onChange={(e) => setDetails(e.target.value)} placeholder={t.details} className="w-full rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3.5 text-base text-[#FAF8F3] placeholder-[#7F988C] focus:border-[#C69749] focus:outline-none" />
+            {errorMsg && (
+              <p className="rounded-xl border border-red-500/40 bg-red-950/50 px-4 py-3 font-mono text-xs text-red-200">
+                {errorMsg}
+              </p>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row">
               <button type="submit" disabled={submitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#C69749] px-6 py-4 text-sm font-bold text-[#06241C] transition hover:bg-[#E2BA72] disabled:opacity-60">
                 <Send className="h-4 w-4" />
@@ -141,4 +159,4 @@ export function ExecutiveBriefForm({ preset }: { preset: BriefPreset | null }) {
       </div>
     </section>
   );
-                                                                     }
+}
