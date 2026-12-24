@@ -19,19 +19,19 @@ export interface CaseStudyPreset {
 
 const BUILT_IN_STUDIES: Record<Lang, CaseStudyPreset[]> = {
   en: [
-    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaoundé • GCC Advisory', track: 'Multilingual Advisory & Client Portal', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Translate'], metrics: '99/100 Speed • $0/mo Hosting', summary: 'Trilingual advisory website with automatic French & Arabic translation, live market updates, and a mobile admin dashboard.', hostParts: ['qantara-web-three', 'vercel', 'app'] },
+    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaoundé • GCC Advisory', track: 'Multilingual Advisory & Client Portal', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Translate'], metrics: '99/100 Speed • $0/mo Hosting', summary: 'Trilingual advisory website with automatic French & Arabic translation, live market updates, and a mobile admin dashboard.', hostParts: ['qantara-ifci', 'com'] },
     { id: 'gcepass', name: 'GCE Pass Cameroon', region: 'Cameroon • Nationwide App', track: 'EdTech Exam & Study Platform', stack: ['Offline PWA', 'Live Rooms', 'Teacher Portal', 'Mobile Money'], metrics: '71+ Live Exams • Works Offline', summary: 'Fast exam preparation platform with interactive practice tests, live 5-player study groups, and instant teacher grading.', hostParts: ['gce-pass', 'vercel', 'app'] },
   ],
   fr: [
-    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaoundé • Conseil GCC', track: 'Portail Conseil Multilingue', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Traduction'], metrics: 'Vitesse 99/100 • 0 $/mois', summary: 'Site de conseil trilingue avec traduction automatique en français et arabe, données de marché en direct et tableau de bord mobile.', hostParts: ['qantara-web-three', 'vercel', 'app'] },
+    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaoundé • Conseil GCC', track: 'Portail Conseil Multilingue', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Traduction'], metrics: 'Vitesse 99/100 • 0 $/mois', summary: 'Site de conseil trilingue avec traduction automatique en français et arabe, données de marché en direct et tableau de bord mobile.', hostParts: ['qantara-ifci', 'com'] },
     { id: 'gcepass', name: 'GCE Pass Cameroon', region: 'Cameroun • Plateforme Nationale', track: 'Plateforme Éducative & Examens', stack: ['PWA Hors-Ligne', 'Salles Live', 'Portail Enseignant', 'Mobile Money'], metrics: '71+ Examens • Fonctionne Hors-Ligne', summary: 'Plateforme rapide de préparation aux examens avec tests interactifs, groupes d’étude en direct et correction instantanée.', hostParts: ['gce-pass', 'vercel', 'app'] },
   ],
   ar: [
-    { id: 'qantara', name: 'قنطرة للاستشارات المالية الإسلامية', region: 'ياوندي • استشارات الخليج', track: 'بوابة استشارية متعددة اللغات', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'ترجمة تلقائية'], metrics: 'سرعة ٩٩/١٠٠ • استضافة ٠$', summary: 'موقع استشاري بثلاث لغات مع ترجمة تلقائية للعربية والفرنسية وتحديثات السوق المباشرة ولوحة تحكم من الهاتف.', hostParts: ['qantara-web-three', 'vercel', 'app'] },
+    { id: 'qantara', name: 'قنطرة للاستشارات المالية الإسلامية', region: 'ياوندي • استشارات الخليج', track: 'بوابة استشارية متعددة اللغات', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'ترجمة تلقائية'], metrics: 'سرعة ٩٩/١٠٠ • استضافة ٠$', summary: 'موقع استشاري بثلاث لغات مع ترجمة تلقائية للعربية والفرنسية وتحديثات السوق المباشرة ولوحة تحكم من الهاتف.', hostParts: ['qantara-ifci', 'com'] },
     { id: 'gcepass', name: 'GCE Pass Cameroon', region: 'الكاميرون • تطبيق تعليمي وطني', track: 'منصة اختبارات ودراسة ذكية', stack: ['تطبيق بدون إنترنت', 'غرف دراسة مباشرة', 'بوابة المعلمين', 'Mobile Money'], metrics: 'أكثر من ٧١ امتحاناً • يعمل بدون نت', summary: 'منصة سريعة للتحضير للامتحانات مع اختبارات تفاعلية ومجموعات دراسة جماعية وتصحيح فوري من المعلمين.', hostParts: ['gce-pass', 'vercel', 'app'] },
   ],
   es: [
-    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaundé • Consultoría GCC', track: 'Portal de Consultoría Multilingüe', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Traducción'], metrics: 'Velocidad 99/100 • $0/mes', summary: 'Sitio web trilingüe de asesoría financiera con traducción automática, actualizaciones de mercado en vivo y panel móvil.', hostParts: ['qantara-web-three', 'vercel', 'app'] },
+    { id: 'qantara', name: 'Qantara Islamic Finance', region: 'Yaundé • Consultoría GCC', track: 'Portal de Consultoría Multilingüe', stack: ['Next.js', 'Supabase', 'EN/FR/AR RTL', 'Auto-Traducción'], metrics: 'Velocidad 99/100 • $0/mes', summary: 'Sitio web trilingüe de asesoría financiera con traducción automática, actualizaciones de mercado en vivo y panel móvil.', hostParts: ['qantara-ifci', 'com'] },
     { id: 'gcepass', name: 'GCE Pass Cameroon', region: 'Camerún • App Nacional', track: 'Plataforma Educativa y Exámenes', stack: ['PWA Offline', 'Salas en Vivo', 'Portal Docente', 'Mobile Money'], metrics: '71+ Exámenes • Funciona Sin Internet', summary: 'Plataforma rápida de preparación para exámenes con pruebas interactivas, grupos de estudio en vivo y calificación instantánea.', hostParts: ['gce-pass', 'vercel', 'app'] },
   ],
 };
@@ -65,7 +65,7 @@ export function CaseStudyVault({ onSelectPreset }: { onSelectPreset: (preset: Ca
     summary: pickLocale(row, 'summary', lang),
     hostParts: String(row.host_url || '').split('.'),
   }));
-    const studies = [...(BUILT_IN_STUDIES[lang] || BUILT_IN_STUDIES.en), ...dynamicStudies];
+  const studies = [...(BUILT_IN_STUDIES[lang] || BUILT_IN_STUDIES.en), ...dynamicStudies];
 
   const goTo = (idx: number) => {
     const next = (idx + studies.length) % studies.length;
@@ -89,7 +89,7 @@ export function CaseStudyVault({ onSelectPreset }: { onSelectPreset: (preset: Ca
   const liveUrl = ['https:', '', active.hostParts.join('.')].join('/');
 
   return (
-    <section id="work" onMouseEnter={() => setPaused(true)} onTouchStart={() => setPaused(true)} className="border-b border-[#1D4438]/60 py-16 sm:py-24 text-[#FAF8F3]">
+    <section id="work" onMouseEnter={() => setPaused(true)} onTouchStart={() => setPaused(true)} className="scroll-mt-28 border-b border-[#1D4438]/60 py-16 sm:py-24 text-[#FAF8F3]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
