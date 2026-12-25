@@ -1,9 +1,10 @@
 'use client';
 
-import { Globe, Server, Handshake, Smartphone, ShieldCheck, Zap } from 'lucide-react';
+import { useState } from 'react';
+import { Globe, Server, Handshake, Smartphone, ShieldCheck, Zap, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { STUDIO_SOLUTIONS } from '@/lib/solutions';
 
 const CONTENT = {
   en: {
@@ -59,6 +60,7 @@ const CONTENT = {
 export default function CapabilitiesSection() {
   const { lang } = useLanguage();
   const copy = CONTENT[lang] || CONTENT.en;
+  const [showTracks, setShowTracks] = useState(false);
 
   return (
     <section id="capabilities" className="scroll-mt-28 mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -77,11 +79,50 @@ export default function CapabilitiesSection() {
           </div>
         ))}
       </div>
-      <div className="mt-10 flex justify-center">
-        <Link href="/process" className="inline-flex items-center gap-2 rounded-xl border border-[#C69749] bg-[#0B352A] px-6 py-3.5 text-sm font-bold text-[#E2BA72] transition hover:bg-[#0D4A3A] hover:text-[#FAF8F3]">
+
+      <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <Link
+          href="/process"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#C69749] bg-[#0B352A] px-6 py-3.5 text-sm font-bold text-[#E2BA72] transition hover:bg-[#0D4A3A] hover:text-[#FAF8F3] sm:w-auto"
+        >
           <span>{lang === 'fr' ? 'Voir Notre Processus & Comparatif Cloud' : lang === 'ar' ? 'شاهد خطوات التسليم ومقارنة الاستضافة' : lang === 'es' ? 'Ver Proceso y Comparativa Cloud' : 'See Our 3-Step Delivery & Cloud Benchmark'}</span>
           <ArrowUpRight className="h-4 w-4" />
         </Link>
+
+        <button
+          type="button"
+          onClick={() => setShowTracks((prev) => !prev)}
+          aria-expanded={showTracks}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#2E5D4E] bg-[#06241C] px-6 py-3.5 text-sm font-bold text-[#FAF8F3] transition hover:border-[#C69749] hover:text-[#E2BA72] sm:w-auto"
+        >
+          <span>{lang === 'fr' ? 'Solutions Sur Mesure (US & UK)' : lang === 'ar' ? 'حلول مخصصة للشركات والوكالات' : lang === 'es' ? 'Soluciones a Medida (US y UK)' : 'Explore US & UK Solutions'}</span>
+          <ChevronDown className={`h-4 w-4 text-[#C69749] transition-transform duration-300 ${showTracks ? 'rotate-180' : ''}`} />
+        </button>
+      </div>
+
+      {/* Always in DOM for Googlebot link equity; smoothly expands on tap */}
+      <div
+        className={`mx-auto mt-4 max-w-4xl overflow-hidden transition-all duration-300 ${
+          showTracks ? 'max-h-[520px] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="grid grid-cols-1 gap-2.5 rounded-2xl border border-[#1E473B] bg-[#0B352A]/90 p-4 sm:grid-cols-2">
+          {STUDIO_SOLUTIONS.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/solutions/${s.slug}`}
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#264D41] bg-[#06241C] px-4 py-3 text-left transition hover:border-[#C69749]"
+            >
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#C69749]">
+                  {s.deliveryDays} • $0/Mo Hosting
+                </div>
+                <div className="mt-0.5 text-xs font-bold text-[#FAF8F3] sm:text-sm">{s.title}</div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#E2BA72]" />
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
