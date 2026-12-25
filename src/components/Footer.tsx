@@ -12,24 +12,28 @@ const COPY = {
     waLabel: 'WhatsApp Concierge',
     loc: 'Bamenda, Cameroon • Serving GCC, Europe & Global Partners',
     solutionsLabel: 'US & UK Engineering Solutions:',
+    rights: 'All rights reserved.',
   },
   fr: {
     tagline: 'Plateformes web institutionnelles, portails multilingues et écosystèmes SaaS conçus sur une architecture cloud sans loyer mensuel.',
     waLabel: 'Conciergerie WhatsApp',
     loc: 'Bamenda, Cameroun • Au service du Golfe (GCC), de l’Europe et du Monde',
     solutionsLabel: 'Solutions Web US & UK :',
+    rights: 'Tous droits réservés.',
   },
   ar: {
     tagline: 'منصات ويب مؤسسية وبوابات متعددة اللغات وأنظمة سحابية مصممة بدون إيجارات شهرية للخوادم.',
     waLabel: 'واتساب المباشر',
     loc: 'باميندا، الكاميرون • نخدم دول الخليج وأوروبا والشركاء حول العالم',
     solutionsLabel: 'حلول التطوير للشركات والوكالات:',
+    rights: 'جميع الحقوق محفوظة.',
   },
   es: {
     tagline: 'Plataformas web institucionales, portales multilingües y ecosistemas SaaS diseñados sobre arquitectura cloud sin renta mensual.',
     waLabel: 'Conserje WhatsApp',
     loc: 'Bamenda, Camerún • Sirviendo al Golfo (GCC), Europa y Socios Globales',
     solutionsLabel: 'Soluciones Web US y UK:',
+    rights: 'Todos los derechos reservados.',
   },
 } as const;
 
@@ -48,7 +52,7 @@ export default function Footer() {
   const mailHref = ['mailto:', ['salamdigitalstudio3', ['gmail', 'com'].join('.')].join('@')].join('');
 
   return (
-    <footer className="border-t border-[#C69749]/30 bg-[#06241C] pb-20 sm:pb-10">
+    <footer className="border-t border-[#C69749]/30 bg-[#06241C] pb-24 sm:pb-12">
       <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-md space-y-3">
@@ -93,6 +97,10 @@ export default function Footer() {
               3-Step Process
             </Link>
           </div>
+        </div>
+
+        <div className="mt-6 border-t border-[#1E473B]/70 pt-4 text-xs text-[#FAF8F3]/60">
+          © {new Date().getFullYear()} Salam Digital Studio. {c.rights}
         </div>
       </div>
     </footer>
